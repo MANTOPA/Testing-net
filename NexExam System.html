@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NexExam System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#e6edfb;--bg2:#f4eee8;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#dbe4ff;--soft:#f3f6ff;--pri:#3b82f6;--red:#dc2626;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#12172a;--bg2:#1b1a1f;--card:#1a2030;--tx:#e5e7eb;--mu:#9ca3af;--bd:#2c3556;--soft:#222a42;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#12172a;--bg2:#1b1a1f;--card:#1a2030;--tx:#e5e7eb;--mu:#9ca3af;--bd:#2c3556;--soft:#222a42;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Roboto,system-ui,sans-serif;color:var(--tx);background:var(--bg1) linear-gradient(180deg,var(--bg2),var(--bg1) 60%) fixed;min-height:100vh}
+.v{display:none;position:relative}.v.on{display:block}.center.on{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.mu{color:var(--mu)}
+.btn{border:0;border-radius:14px;padding:14px 18px;font:inherit;font-weight:600;cursor:pointer;color:#fff}
+.pri{background:linear-gradient(90deg,#3b82f6,#5ea0ff);width:100%}.gry2{background:var(--mu)}
+.err{color:var(--red);min-height:1.2em;font-size:.9rem;margin-bottom:8px}
+/* login */
+.lc{width:100%;max-width:420px;background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:28px 22px;box-shadow:0 20px 50px #3b82f622}
+.logo{width:68px;height:68px;margin:0 auto 10px;border-radius:20px;background:var(--soft);border:1px solid var(--bd);display:grid;place-items:center;font-size:30px}
+.brand{margin:0;text-align:center;color:var(--pri);font-size:1.9rem;font-weight:500}
+.school{text-align:center;color:var(--mu);margin:2px 0 20px}
+label{display:block;font-weight:600;color:var(--mu)}
+.lc input:not([type=checkbox]){width:100%;padding:14px;border:2px solid var(--bd);border-radius:14px;font:inherit;background:var(--soft);color:var(--tx);margin:6px 0 14px}
+.lc input:focus{outline:0;border-color:#7db4ff}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;color:var(--tx);margin-bottom:12px}
+hr{border:0;border-top:1px solid var(--bd);margin:20px 0 14px}.ft{text-align:center;color:var(--mu);font-size:.9rem;margin:0}
+/* dashboard */
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--bd);font-family:Roboto,sans-serif;font-size:1.15rem}
+#hb{background:none;border:0;font-size:1.6rem;color:var(--tx);cursor:pointer}
+.pill{background:var(--soft);color:var(--pri);padding:8px 18px;border-radius:999px;font-weight:500}
+.menu{display:none;position:absolute;left:12px;top:64px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:6px;z-index:5}.menu.on{display:block}
+.menu button{background:none;border:0;padding:10px 16px;color:var(--tx);font:inherit;cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;border-radius:26px;padding:26px 24px;margin-bottom:18px;font-family:Roboto,sans-serif}
+.hero h2{margin:0 0 6px;font-size:1.8rem;font-weight:400}.hero p{margin:0;opacity:.9}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-weight:500}
+.ex{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.ex h4{margin:0 0 8px;font-size:1.25rem;font-weight:400}.ex p{margin:0;color:var(--mu);font-size:.9rem}
+.ac{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ok,.bd{color:#fff;padding:5px 12px;border-radius:10px;font-size:.9rem;font-weight:500;white-space:nowrap;background:#15803d}.bd{background:var(--red)}
+.lh{background:#22d3ee;border:0;border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer;color:#06222a}.lh.go{background:var(--pri);color:#fff}
+/* ujian */
+.hd{text-align:center}
+.hrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lock{background:var(--red);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;font-size:.9rem}
+.tm{background:var(--red);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:1.1rem;box-shadow:0 6px 16px #dc262644}
+.hd h2{margin:6px 0 2px;font-weight:500}.hd p{margin:0}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.no{background:#0d6efd;color:#fff;padding:12px 24px;border-radius:12px;font-weight:600}
+.pg{background:#22d3ee;color:#fff;padding:5px 10px;border-radius:10px}
+.fs{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:16px;padding:10px 14px;font-weight:600;color:var(--mu);margin-bottom:18px}
+.zc{display:flex;align-items:center;gap:14px;color:var(--tx)}
+.zc button{width:46px;height:46px;border:2px solid var(--mu);border-radius:12px;background:none;font-size:1.4rem;color:var(--mu);cursor:pointer}
+.qt{line-height:1.9;margin-bottom:22px;user-select:none;-webkit-user-select:none}
+.op{display:flex;align-items:center;gap:16px;border:2px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.op i{width:26px;height:26px;border:2px solid var(--mu);border-radius:50%;flex:none}
+.op.sel{border-color:var(--pri);background:#3b82f61a}.op.sel i{border-color:var(--pri);background:radial-gradient(var(--pri) 45%,transparent 50%)}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));max-width:640px;margin:0 auto}
+.bar button{flex:1;padding:16px 6px;border-radius:14px;font:inherit;cursor:pointer;border:2px solid transparent}
+.gry{background:#6b7280;color:#fff}.gry:disabled{opacity:.5}
+.ylw{background:transparent;border-color:#f6c244!important;color:#f59e0b}.ylw.on{background:#f59e0b;color:#fff}
+.blu{background:#3b82f6;color:#fff}
+.plp{position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom,0px));background:#3b82f6;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-size:1.2rem;box-shadow:0 8px 20px #3b82f655;cursor:pointer}
+/* modal */
+.mo{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:16px}.mo.on{display:flex}
+.mb{background:var(--card);border-radius:20px;padding:22px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+.mb h3{margin:0 0 10px}.mb ul{padding-left:20px}.mb .btn{margin-top:8px}
+.ng{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.nn{padding:12px 0;border:2px solid var(--bd);border-radius:10px;background:none;color:var(--tx);font:inherit;cursor:pointer}
+.nn.d{background:#3b82f6;color:#fff;border-color:#3b82f6}.nn.f{background:#f59e0b;border-color:#f59e0b;color:#fff}.nn.c{outline:3px solid #0d6efd66}
+/* hasil */
+.rs{text-align:center;padding:30px 16px}.tro{font-size:5rem}.rs h2{margin:6px 0;font-size:2.2rem;font-weight:500}
+.big{font-size:6rem;color:#3b82f6;font-family:Roboto,sans-serif;line-height:1.1}
+.sts{display:flex;gap:12px;justify-content:center;margin:22px 0}.sts>div{flex:1;border:1px solid var(--bd);border-radius:14px;padding:18px 6px;color:var(--mu)}
+.sts b{display:block;font-size:2.4rem;font-weight:400}
+.g{color:#15803d}.r{color:#dc2626}.b{color:#3b82f6}.rs .btn{width:auto}
+/* banned */
+.ban.on{background:linear-gradient(180deg,#450a0a,#7f1d1d);color:#fff}
+.bc{max-width:420px;width:100%;text-align:center}.bi{font-size:4.5rem}.bc h1{font-size:2.4rem;margin:4px 0 10px;letter-spacing:2px}
+.bx{background:#0004;border-radius:14px;padding:14px;margin:14px 0;text-align:left;line-height:1.7}
+.bc input{width:100%;padding:12px;border-radius:12px;border:0;margin:10px 0 4px;font:inherit}.bc .err{color:#fecaca}
+.bc .btn{background:#fff;color:#7f1d1d;width:100%}
+</style>
+</head>
+<body>
+
+<div id="v-login" class="v center on">
+  <div class="lc">
+    <div class="logo">🎓</div>
+    <h1 class="brand">NexExam System</h1>
+    <div class="school" id="school"></div>
+    <label>👤 Username</label><input id="u" type="text" placeholder="Masukkan username" autocomplete="off">
+    <label>🔒 Password</label><input id="p" type="password" placeholder="Masukkan password">
+    <label class="chk"><input type="checkbox" id="tk"> 🪪 Saya siswa (gunakan token)</label>
+    <div class="err" id="err"></div>
+    <button class="btn pri" id="lg">Login</button>
+    <hr><p class="ft">© 2026 MAS-Project Studio. All rights reserved.</p>
+  </div>
+</div>
+
+<div id="v-dash" class="v">
+  <header class="top"><button id="hb">☰</button><span>Dashboard Siswa</span><span class="pill">Siswa</span></header>
+  <div class="menu" id="menu"><button id="lo">Keluar</button></div>
+  <main class="wrap">
+    <div class="hero"><h2>Halo, <span id="nm"></span> 👨‍🎓</h2><p id="nk"></p></div>
+    <section class="card"><h3>📋 Ujian Tersedia</h3><div id="list"></div></section>
+    <section class="card"><h3>📣 Pengumuman</h3><p class="mu">Belum ada pengumuman.</p></section>
+  </main>
+</div>
+
+<div id="v-exam" class="v">
+  <main class="wrap">
+    <div class="card hd">
+      <div class="hrow"><span class="lock">🛡 Mode Terkunci</span><span class="tm" id="tm">⏱ 00:00:00</span></div>
+      <h2 id="et"></h2><p class="mu" id="es"></p>
+    </div>
+    <div class="card">
+      <div class="qh"><span class="no" id="no"></span><span><b class="pg">PG</b> Bobot: 10</span></div>
+      <div class="fs"><span>Tт Ukuran teks soal</span><div class="zc"><button id="fm">−</button><b id="fp">100%</b><button id="fpl">+</button></div></div>
+      <div class="qt" id="qt"></div><div id="op"></div>
+    </div>
+  </main>
+  <nav class="bar"><button class="gry" id="pv">‹ Sebelumnya</button><button class="ylw" id="fl">🏳 Tandai Ragu</button><button class="blu" id="nx">Selanjutnya ›</button></nav>
+  <button class="plp" id="pl">▦ 0 / 10</button>
+</div>
+
+<div id="v-res" class="v">
+  <main class="wrap"><div class="card rs">
+    <div class="tro">🏆</div><h2>Ujian Selesai</h2><p class="mu" id="rt"></p>
+    <div class="big" id="rn"></div><p class="mu">Nilai akhir</p>
+    <div class="sts"><div><b class="g" id="rb"></b>Benar</div><div><b class="r" id="rsl"></b>Salah</div><div><b class="b" id="rp"></b>Persentase</div></div>
+    <p class="mu" id="rw"></p>
+    <button class="btn pri" id="bk">🏠 Kembali ke Dashboard</button>
+  </div></main>
+</div>
+
+<div id="v-ban" class="v center ban">
+  <div class="bc">
+    <div class="bi">⛔</div><h1>TERBANNED</h1><div id="bn"></div>
+    <div class="bx"><div>Alasan: <b id="br"></b></div><div id="bw"></div></div>
+    <p>Akun diblokir karena meninggalkan halaman ujian. Hubungi guru untuk membuka blokir.</p>
+    <input id="pin" type="password" placeholder="Kode guru"><div class="err" id="pe"></div>
+    <button class="btn" id="ub">Buka Blokir</button>
+  </div>
+</div>
+
+<div class="mo" id="mo"><div class="mb" id="mb"></div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+// Konfigurasi demo (semua dicek di perangkat ini saja, tidak ada data yang dikirim ke server)
+var CFG={school:'SMK Negeri 8 Semarang',pin:'guru123',nis:'11998',pass:'11998',token:'DEMO1',
+  nama:'ALDO ANANDA FAHUJAN',kelas:'XI TJKT 1',judul:'Bunga Tunggal dan Majemuk',dur:40};
+var GURU='Rahadi Teguh Prasetyo, S.Pd., M.Kom';
+var OLD=[
+ {id:'h1',judul:'Evaluasi Pembelajaran HTML 1',dur:35,done:{nilai:96.67,b:29,s:1}},
+ {id:'e1',judul:'Essay HTML 1',dur:30,done:{nilai:100,b:5,s:0,mulai:'28 Sep 2026, 13:21',selesai:'28 Sep 2026, 13:41'}}];
+var Q=[
+ {q:'Budi menabung Rp2.000.000,00 di bank dengan bunga tunggal 6% per tahun. Berapa besar bunga yang diterima Budi setelah 3 tahun?',o:['Rp120.000,00','Rp240.000,00','Rp360.000,00','Rp480.000,00','Rp600.000,00'],k:2},
+ {q:'Siti meminjam Rp5.000.000,00 dengan bunga tunggal 8% per tahun. Jika meminjam selama 6 bulan, berapa total yang harus dikembalikan?',o:['Rp5.040.000,00','Rp5.100.000,00','Rp5.400.000,00','Rp5.200.000,00','Rp5.800.000,00'],k:3},
+ {q:'Modal Rp3.000.000,00 menghasilkan bunga tunggal Rp150.000,00 dalam 1 tahun. Berapa persen suku bunga per tahun?',o:['5%','6%','4%','7%','3%'],k:0},
+ {q:'Rp1.000.000,00 didepositokan dengan bunga majemuk 10% per tahun. Berapa nilai akhirnya setelah 2 tahun?',o:['Rp1.331.000,00','Rp1.210.000,00','Rp1.200.000,00','Rp1.100.000,00','Rp1.220.000,00'],k:1},
+ {q:'Rumus modal akhir pada bunga majemuk adalah …',o:['Mn = M(1 + i · n)','Mn = M · i · n','Mn = M(1 − i)ⁿ','Mn = M ÷ (1 + i)ⁿ','Mn = M(1 + i)ⁿ'],k:4},
+ {q:'Tabungan Rp2.000.000,00 berbunga majemuk 5% per tahun. Berapa saldo setelah 2 tahun?',o:['Rp2.100.000,00','Rp2.200.000,00','Rp2.250.000,00','Rp2.205.000,00','Rp2.310.000,00'],k:3},
+ {q:'Pak Andi menabung Rp8.000.000,00 dengan bunga tunggal 12% per tahun. Berapa bunga yang diperoleh setelah 9 bulan?',o:['Rp480.000,00','Rp720.000,00','Rp640.000,00','Rp960.000,00','Rp1.080.000,00'],k:1},
+ {q:'Modal Rp6.000.000,00 menjadi Rp6.900.000,00 setelah 2,5 tahun dengan bunga tunggal. Berapa suku bunga per tahun?',o:['10%','8%','5%','4%','6%'],k:4},
+ {q:'Uang Rp10.000.000,00 berbunga tunggal 9% per tahun menjadi Rp11.800.000,00. Berapa lama uang tersebut disimpan?',o:['2 tahun','1 tahun','1,5 tahun','2,5 tahun','3 tahun'],k:0},
+ {q:'Ahmad menabung sebesar Rp4.000.000,00 di sebuah bank yang memberikan bunga tunggal 5% per tahun. Setelah beberapa waktu, uang tabungan Ahmad menjadi Rp4.500.000,00. Berapa bulan Ahmad telah menabung?',o:['2 tahun 5 bulan','2 tahun 6 bulan','3 tahun 5 bulan','3 tahun 6 bulan','1 tahun 6 bulan'],k:1}];
+
+function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sv(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function fmt(d){return d.toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function show(id){['login','dash','exam','res','ban'].forEach(function(k){$('v-'+k).classList.toggle('on',k===id)});window.scrollTo(0,0)}
+function modal(h){$('mb').innerHTML=h;$('mo').classList.add('on')}
+function closeM(){$('mo').classList.remove('on')}
+function nAns(){return S.a.filter(function(x){return x!==undefined}).length}
+
+var S={armed:false,a:[],f:[]};
+
+/* ---------- login ---------- */
+$('school').textContent=CFG.school;
+$('tk').onchange=function(){$('p').placeholder=this.checked?'Masukkan token':'Masukkan password'};
+function login(){
+  var ok=$('u').value.trim()===CFG.nis&&$('p').value.trim()===($('tk').checked?CFG.token:CFG.pass);
+  if(!ok){$('err').textContent='Username atau password salah.';return}
+  $('err').textContent='';
+  var b=ld('nx-ban'); if(b)showBan(b);else dash();
+}
+$('lg').onclick=login;
+$('p').onkeydown=function(e){if(e.key==='Enter')login()};
+$('hb').onclick=function(){$('menu').classList.toggle('on')};
+$('lo').onclick=function(){$('menu').classList.remove('on');$('u').value='';$('p').value='';show('login')};
+
+/* ---------- dashboard ---------- */
+function dash(){
+  $('nm').textContent=CFG.nama;$('nk').textContent='NIS: '+CFG.nis+' · Kelas: '+CFG.kelas;
+  var ban=ld('nx-ban'),bm=ld('nx-bm');
+  var L=OLD.concat([{id:'bm',judul:CFG.judul,dur:CFG.dur,done:bm}]);
+  $('list').innerHTML=L.map(function(e){
+    var a=e.done?'<span class="ok">Selesai · Nilai '+e.done.nilai.toFixed(2)+'</span><button class="lh" data-id="'+e.id+'">Lihat</button>'
+      :ban?'<span class="bd">Terblokir</span>':'<button class="lh go" data-id="bm">Mulai</button>';
+    return '<div class="ex"><div><h4>'+e.judul+'</h4><p>Guru: '+GURU+' · Durasi: '+e.dur+' menit</p></div><div class="ac">'+a+'</div></div>';
+  }).join('');
+  show('dash');
+}
+$('list').onclick=function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('go')){mulai();return}
+  if(b.dataset.id==='bm'){res(CFG.judul,ld('nx-bm'));return}
+  OLD.forEach(function(x){if(x.id===b.dataset.id)res(x.judul,x.done)});
+};
+
+/* ---------- ujian ---------- */
+function mulai(){
+  var b=ld('nx-ban');if(b){showBan(b);return}
+  modal('<h3>🛡 Mode Terkunci</h3><p>Selama ujian berlangsung, kamu tidak boleh:</p><ul><li>Berpindah tab atau aplikasi</li><li>Meninggalkan atau menyembunyikan halaman</li><li>Mengubah ukuran layar</li></ul><p><b>Pelanggaran langsung membuat akunmu terbanned.</b></p><button class="btn pri" id="go">Mulai Ujian</button><button class="btn gry2" id="cx" style="width:100%">Batal</button>');
+}
+function begin(){
+  closeM();
+  S={a:[],f:[],i:0,size:100,armed:false,mulai:fmt(new Date()),end:Date.now()+CFG.dur*60000,W:innerWidth,H:innerHeight};
+  $('et').textContent=CFG.judul;$('es').textContent=CFG.nama+' · '+CFG.kelas;
+  show('exam');draw();tick();
+  S.t=setInterval(tick,1000);
+  setTimeout(function(){if(S.t)S.armed=true},1500); // jeda singkat supaya event bawaan tidak dihitung
+}
+function tick(){
+  var r=Math.max(0,Math.round((S.end-Date.now())/1000));
+  $('tm').textContent='⏱ '+[r/3600,r%3600/60,r%60].map(function(x){x=Math.floor(x);return(x<10?'0':'')+x}).join(':');
+  if(S.armed&&(document.hidden||!document.hasFocus()))viol('Pindah tab / aplikasi lain terdeteksi');
+  if(r<=0)finish();
+}
+function draw(){
+  var q=Q[S.i];
+  $('no').textContent='Soal '+(S.i+1)+' / '+Q.length;
+  $('qt').style.fontSize=(1.05*S.size/100)+'rem';$('qt').textContent=q.q;$('fp').textContent=S.size+'%';
+  $('op').innerHTML=q.o.map(function(t,j){return '<div class="op'+(S.a[S.i]===j?' sel':'')+'" data-j="'+j+'"><i></i><span><b>'+'ABCDE'[j]+'.</b> '+t+'</span></div>'}).join('');
+  $('fl').classList.toggle('on',!!S.f[S.i]);
+  $('pv').disabled=S.i===0;
+  $('nx').textContent=S.i===Q.length-1?'Selesai ✓':'Selanjutnya ›';
+  $('pl').textContent='▦ '+nAns()+' / '+Q.length;
+}
+$('op').onclick=function(e){var d=e.target.closest('.op');if(d){S.a[S.i]=+d.dataset.j;draw()}};
+$('fm').onclick=function(){S.size=Math.max(60,S.size-10);draw()};
+$('fpl').onclick=function(){S.size=Math.min(140,S.size+10);draw()};
+$('pv').onclick=function(){if(S.i>0){S.i--;draw()}};
+$('nx').onclick=function(){if(S.i<Q.length-1){S.i++;draw()}else nav()};
+$('fl').onclick=function(){S.f[S.i]=!S.f[S.i];draw()};
+$('pl').onclick=nav;
+function nav(){
+  var g=Q.map(function(_,n){return '<button class="nn'+(S.a[n]!==undefined?' d':'')+(S.f[n]?' f':'')+(n===S.i?' c':'')+'" data-n="'+n+'">'+(n+1)+'</button>'}).join('');
+  modal('<h3>Navigasi Soal</h3><div class="ng">'+g+'</div><p class="mu">Terjawab '+nAns()+' dari '+Q.length+'. Biru = terjawab, kuning = ragu-ragu.</p><button class="btn pri" id="kp">Kumpulkan Jawaban</button><button class="btn gry2" id="cx" style="width:100%">Tutup</button>');
+}
+$('mb').onclick=function(e){
+  var t=e.target;
+  if(t.dataset.n!==undefined){S.i=+t.dataset.n;closeM();draw()}
+  else if(t.id==='go')begin();
+  else if(t.id==='kp')finish();
+  else if(t.id==='cx')closeM();
+};
+function finish(){
+  if(!S.t)return;
+  clearInterval(S.t);S.t=null;S.armed=false;
+  var b=0;Q.forEach(function(q,n){if(S.a[n]===q.k)b++});
+  var r={nilai:+(b*100/Q.length).toFixed(2),b:b,s:Q.length-b,mulai:S.mulai,selesai:fmt(new Date())};
+  sv('nx-bm',r);closeM();res(CFG.judul,r);
+}
+function res(t,r){
+  $('rt').textContent=t;$('rn').textContent=r.nilai.toFixed(2);
+  $('rb').textContent=r.b;$('rsl').textContent=r.s;$('rp').textContent=Math.round(r.nilai)+'%';
+  $('rw').textContent=r.mulai?'Mulai: '+r.mulai+' · Selesai: '+r.selesai:'';
+  show('res');
+}
+$('bk').onclick=dash;
+
+/* ---------- sistem keamanan + banned ---------- */
+function viol(alasan){
+  if(!S.armed)return;
+  S.armed=false;clearInterval(S.t);S.t=null;closeM();
+  var b={r:alasan,w:fmt(new Date())};sv('nx-ban',b);showBan(b);
+}
+window.addEventListener('blur',function(){viol('Fokus jendela hilang (blur)')});
+document.addEventListener('visibilitychange',function(){if(document.hidden)viol('Visibility halaman berubah (tab disembunyikan)')});
+window.addEventListener('resize',function(){
+  if(S.armed&&(innerWidth!==S.W||Math.abs(innerHeight-S.H)>150))viol('Ukuran layar berubah');
+});
+window.addEventListener('pagehide',function(){if(S.armed)sv('nx-ban',{r:'Halaman ditutup / dimuat ulang saat ujian',w:fmt(new Date())})});
+['contextmenu','copy','cut','paste'].forEach(function(ev){document.addEventListener(ev,function(e){if(S.armed)e.preventDefault()})});
+
+function showBan(b){
+  $('bn').textContent=CFG.nama+' ('+CFG.nis+')';$('br').textContent=b.r;$('bw').textContent='Waktu: '+b.w;
+  $('pin').value='';$('pe').textContent='';show('ban');
+}
+$('ub').onclick=function(){
+  if($('pin').value===CFG.pin){sv('nx-ban',null);dash()}else $('pe').textContent='Kode guru salah.';
+};
+show('login');
+})();
+</script>
+</body>
+</html>
